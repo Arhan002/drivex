@@ -1,17 +1,18 @@
 # DriveX Deployment Guide
 
-**Repository:** https://github.com/Arhan002/drivex
+**Repository:** https://github.com/Arhan002/drivex  
+**Production site:** https://drivex-zeta.vercel.app
 
-This guide explains how to configure DriveX locally and prepare it for hosting. It is written for a first-time setup.
+This guide explains how to configure DriveX locally and deploy it. It is written for a first-time setup.
 
-> **Deployment status:** A production website URL has not been provided or verified. These steps explain how to prepare and deploy the project; they do not mean that it is already live.
+> **Deployment status:** DriveX has been deployed to Vercel. The production homepage and customer-facing pages have been opened and manually checked. A test-drive booking submitted through the live site was verified in the Supabase database. Authentication, role-based access, RLS, email delivery, and concurrent booking behaviour still require separate verification.
 
 ## 1. What you need
 
 - A computer with internet access.
-- [Node.js](https://nodejs.org/) and npm.
-- A [Supabase](https://supabase.com/) account and project.
-- A [Google AI Studio](https://aistudio.google.com/) API key for Gemini.
+- Node.js and npm.
+- A Supabase account and project.
+- A Google AI Studio API key for Gemini.
 - A Gmail account with an App Password if you want test-drive email notifications.
 
 ## 2. Download DriveX
@@ -58,7 +59,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 | `SMTP_HOST` | SMTP host. The mailer defaults to `smtp.gmail.com`. |
 | `SMTP_PORT` | SMTP port. The mailer defaults to `465`. |
 | `SMTP_SECURE` | Secure SMTP setting. Secure mode is enabled unless the value is `false`. |
-| `NEXT_PUBLIC_SITE_URL` | Optional site origin used for consultant invitation redirects. It defaults to `http://localhost:3000`; set it to your deployed site origin in production. |
+| `NEXT_PUBLIC_SITE_URL` | Optional site origin used for consultant invitation redirects. It defaults to `http://localhost:3000`; set it to the deployed site origin in production. |
 
 **Important security reminders**
 
@@ -98,7 +99,7 @@ After setting up `.env.local` and preparing Supabase, run:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 To stop the server, return to the terminal and press `Ctrl + C`.
 
@@ -123,29 +124,37 @@ npm run lint
 npm run build
 ```
 
-## 7. Prepare for online deployment
+## 7. Production deployment
 
-1. Choose a hosting provider that supports Next.js.
-2. Connect the DriveX GitHub repository to the hosting provider.
-3. Add the required environment variables using the provider's private environment-variable settings. Do not upload `.env.local`.
-4. Set `NEXT_PUBLIC_SITE_URL` to the deployed website's origin.
-5. Prepare the production Supabase project, including its schema, database functions, RLS policies, staff profiles, showroom data, and vehicle data.
-6. Configure the Supabase Authentication redirect URLs for the deployed domain, including the `/auth/callback` route used by consultant invitations.
-7. Deploy a preview first and complete the checks in Section 8.
+DriveX is deployed to Vercel:
 
-Only add the hosting provider and production URL to this document after deployment has actually been completed and tested.
+- **Production URL:** https://drivex-zeta.vercel.app
+- **Hosting platform:** Vercel
+- **Source repository:** https://github.com/Arhan002/drivex
 
-## 8. Final setup and deployment checklist
+The production homepage and customer-facing pages have been opened and manually checked. A test-drive booking submitted through the live website was verified in the Supabase database.
+
+For production configuration:
+
+1. Connect the GitHub repository to the Vercel project.
+2. Add the required environment variables using Vercel's private environment-variable settings. Do not upload `.env.local`.
+3. Set `NEXT_PUBLIC_SITE_URL` to `https://drivex-zeta.vercel.app`.
+4. Prepare the production Supabase project, including its schema, database functions, RLS policies, staff profiles, showroom data, and vehicle data.
+5. Configure the Supabase Authentication redirect URLs for the deployed domain, including the `/auth/callback` route used by consultant invitations.
+6. Deploy and verify the production workflows listed below.
+
+## 8. Production verification checklist
 
 Use test data while checking the application.
 
-- [ ] The homepage and new-car catalogue open.
-- [ ] New-car models, variants, and prices display correctly.
+- [x] The production homepage opens.
+- [x] Customer-facing pages and navigation were manually checked.
+- [x] A test-drive booking submitted through the live site was verified in Supabase.
+- [ ] New-car models, variants, and prices display correctly across relevant cases.
 - [ ] The on-road estimate equals ex-showroom price + road tax + insurance + accessories.
 - [ ] Available pre-owned cars appear in the used-car listing.
 - [ ] Booking options show active showrooms and available demo vehicles.
 - [ ] A guest cannot submit a test-drive booking without consent or with invalid required details.
-- [ ] A successful guest or buyer booking creates the expected lead and linked booking records.
 - [ ] Buyer accounts can access only their own buyer information.
 - [ ] Admin and consultant accounts can access only the records allowed for their roles.
 - [ ] English/Hindi switching works and the selected language remains after refresh.
@@ -156,3 +165,8 @@ Use test data while checking the application.
 - [ ] Test-drive slot concurrency and database function permissions have been reviewed.
 
 Do not use real customer information until the production database, access policies, and operational checks have been completed.
+
+## Project links
+
+- [Live DriveX application](https://drivex-zeta.vercel.app)
+- [GitHub repository](https://github.com/Arhan002/drivex)
