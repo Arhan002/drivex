@@ -9,7 +9,9 @@
 
 DriveX is a full-stack automotive dealership application. Customers can discover new and pre-owned vehicles, compare variants, review estimated on-road pricing, submit enquiries, and request test drives. Dealership staff can manage leads, follow-ups, vehicle inventory, pricing, used-car listings, consultants, and test-drive bookings. AI-assisted buyer summaries and first-response drafts help staff understand enquiries and prepare customer communication.
 
-**GitHub repository:** https://github.com/Arhan002/drivex
+**Live demo:** https://drivex-zeta.vercel.app  
+**GitHub repository:** https://github.com/Arhan002/drivex  
+**Deployment:** Vercel (production)
 
 ---
 
@@ -69,6 +71,7 @@ AI-generated customer messages are drafts. Staff should review and edit them bef
 | AI | Google Gemini through `@google/genai` |
 | Forms and validation | React Hook Form, Zod |
 | Email | Nodemailer with Gmail SMTP |
+| Hosting | Vercel |
 
 ---
 
@@ -164,6 +167,7 @@ GMAIL_APP_PASSWORD=your_gmail_app_password
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=465
 SMTP_SECURE=true
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 The variables are used as follows:
@@ -179,8 +183,9 @@ The variables are used as follows:
 | `SMTP_HOST` | SMTP server hostname; defaults to `smtp.gmail.com` in the mailer. |
 | `SMTP_PORT` | SMTP port; defaults to `465` in the mailer. |
 | `SMTP_SECURE` | Whether secure SMTP is used; defaults to enabled unless set to `false`. |
+| `NEXT_PUBLIC_SITE_URL` | Site origin used for consultant invitation redirects. Use `http://localhost:3000` locally and the deployed site origin in production. |
 
-The consultant invitation route also reads `NEXT_PUBLIC_SITE_URL` to build the Supabase Auth redirect URL. It defaults to `http://localhost:3000` when unset. Set it to the deployed site's origin when configuring a production deployment.
+The consultant invitation route also reads `NEXT_PUBLIC_SITE_URL` to build the Supabase Auth redirect URL.
 
 **Security:** values prefixed with `NEXT_PUBLIC_` are exposed to the browser. Never put Gemini keys, Supabase secret keys, Gmail App Passwords, or other credentials in client-side code or commit real credentials to Git. The repository's `.gitignore` excludes local environment files.
 
@@ -198,8 +203,6 @@ Before using a fresh project:
 6. Test with sample accounts and sample records before using real customer information.
 
 The guest booking flow calls `public.create_guest_test_drive_booking`; the signed-in buyer flow calls `create_buyer_test_drive_booking`. Review the functions' permissions and transaction behaviour before production use. In particular, protect test-drive slot availability at the database level so simultaneous requests cannot reserve the same slot.
-
-The used-car setup guide also notes that the detailed `used_cars` and `used_car_sales` schema should be verified against the actual database before provisioning a completely new database.
 
 ### 5. Start the development server
 
@@ -231,6 +234,29 @@ npm run build
 
 ---
 
+## Deployment
+
+DriveX is deployed to Vercel:
+
+- **Production URL:** https://drivex-zeta.vercel.app
+- **Hosting platform:** Vercel
+- **Source repository:** https://github.com/Arhan002/drivex
+
+The production homepage and customer-facing pages have been opened and manually checked. A test-drive booking submitted through the live site was also verified in the Supabase database.
+
+The following checks should still be completed before treating every production workflow as fully verified:
+
+- Buyer registration, login, and logout.
+- Admin and consultant authentication and role-based access.
+- RLS policies and database function permissions for each role.
+- Booking confirmation/status updates and email delivery.
+- Duplicate-slot/concurrent booking behaviour.
+- AI features and their fallback behaviour.
+
+For production, configure the environment variables in Vercel's project settings, set `NEXT_PUBLIC_SITE_URL` to `https://drivex-zeta.vercel.app`, and add the deployed domain to the relevant Supabase Auth redirect URL settings.
+
+---
+
 ## Security and operational notes
 
 - Staff API operations verify authentication and the relevant staff role before performing privileged actions.
@@ -239,7 +265,7 @@ npm run build
 - Booking and enquiry inputs are validated by the API routes, including required contact details and booking consent.
 - Test-drive email failures are logged and do not undo a successfully saved booking.
 - AI assistance uses recorded lead information and includes fallback behaviour if Gemini is unavailable. Staff remain responsible for reviewing customer-facing drafts.
-- Before production, test RLS policies, database function permissions, slot concurrency, authentication redirect URLs, email delivery, and role access with separate admin, consultant, buyer, and guest accounts.
+- Before production use with real customer information, test RLS policies, database function permissions, slot concurrency, authentication redirect URLs, email delivery, and role access with separate admin, consultant, buyer, and guest accounts.
 
 ---
 
@@ -247,12 +273,9 @@ npm run build
 
 - [Beginner-friendly setup and deployment guide](DEPLOYMENT.md)
 - [GitHub repository](https://github.com/Arhan002/drivex)
+- [Live application](https://drivex-zeta.vercel.app)
 
 The Technical Design Document is provided separately as part of the project submission.
-
-## Project status
-
-The repository contains the application source and local setup documentation. A live production deployment URL has not been provided or verified. Configure Supabase and the external service credentials before running the full application.
 
 ---
 
