@@ -74,8 +74,7 @@ export default function ForgotPasswordPage() {
               Forgot your password?
             </h2>
             <p className="mt-2 text-sm leading-6 text-gray-600">
-              Enter your staff account email address and we'll send you a
-              password-reset link.
+              Enter your staff account email address and we&apos;ll send you a
             </p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">

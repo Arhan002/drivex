@@ -1,6 +1,11 @@
 "use client";
-import { createClient } from "@/lib/supabase/client";
 import { Suspense, useEffect, useState } from "react";
+import {
+  useLanguagePreference,
+  saveLanguagePreference,
+  type Language,
+} from "@/hooks/useLanguagePreference";
+import { createClient } from "@/lib/supabase/client";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -17,7 +22,6 @@ import {
 } from "lucide-react";
 
 
-type Language = "en" | "hi";
 
 const copy = {
   en: {
@@ -110,8 +114,8 @@ function StepHeader({
 }
 
 function BookTestDriveContent() {
-  const [language, setLanguage] = useState<Language>("en");
-  const t = copy[language];
+  const language = useLanguagePreference();
+  const t = copy[language as keyof typeof copy];
   const searchParams = useSearchParams();
   const source = searchParams.get("from");
   const from =
@@ -146,15 +150,9 @@ function BookTestDriveContent() {
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    const match = document.cookie.match(/(?:^|; )drivex-language=(en|hi)(?:;|$)/);
-    setLanguage(match?.[1] === "hi" ? "hi" : "en");
-  }, []);
-
   function changeLanguage(nextLanguage: Language) {
-    document.cookie = `drivex-language=${nextLanguage}; path=/; max-age=31536000; samesite=lax`;
-    setLanguage(nextLanguage);
-  }
+  saveLanguagePreference(nextLanguage);
+}
 
 
 
@@ -191,7 +189,7 @@ function BookTestDriveContent() {
   }
 
   void loadOptions();
-}, []);
+}, [t.loadError, t.loadOptionsError]);
 
   // Automatically fill contact details for logged-in buyers.
   useEffect(() => {

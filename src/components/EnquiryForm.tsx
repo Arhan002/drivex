@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import {
   User,
   Mail,
@@ -61,13 +62,10 @@ export default function EnquiryForm({
   const [transmissionPreference, setTransmissionPreference] = useState("");
   const [budget, setBudget] = useState("");
   const [purchaseTimeline, setPurchaseTimeline] = useState("");
-  const [language, setLanguage] = useState<"en" | "hi">("en");
+ const language = useLanguagePreference();
   const [submissionSucceeded, setSubmissionSucceeded] = useState(false);
 
-  useEffect(() => {
-    const match = document.cookie.match(/(?:^|; )drivex-language=(en|hi)(?:;|$)/);
-    setLanguage(match?.[1] === "hi" ? "hi" : "en");
-  }, []);
+
 
   const copy = {
     en: {
