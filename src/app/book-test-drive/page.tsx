@@ -322,13 +322,31 @@ function BookTestDriveContent() {
           >
             DRIVE<span className="text-orange-500">X.</span>
           </Link>
-          <Link
-  href={backHref}
-  className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition hover:text-neutral-950"
->
-  <ArrowLeft size={16} />
-  {from === "buyer" ? "Back to buyer dashboard" : from === "dashboard" ? "Back to dashboard" : "Back to home"}
-</Link>
+          <div className="flex items-center gap-4">
+  <label className="flex items-center gap-2 text-sm font-medium text-neutral-600">
+    {t.language}
+    <select
+      value={language}
+      onChange={(e) => changeLanguage(e.target.value as Language)}
+      className="rounded-lg border border-neutral-200 bg-white px-2 py-1.5"
+    >
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </label>
+
+  <Link
+    href={backHref}
+    className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition hover:text-neutral-950"
+  >
+    <ArrowLeft size={16} />
+    {from === "buyer"
+      ? "Back to buyer dashboard"
+      : from === "dashboard"
+        ? "Back to dashboard"
+        : "Back to home"}
+  </Link>
+</div>
         </div>
       </header>
 

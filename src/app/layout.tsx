@@ -11,7 +11,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
+});       
 
 const hindiFont = Noto_Sans_Devanagari({
   variable: "--font-hindi",
